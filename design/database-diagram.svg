@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 820" width="1160" height="820" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="fk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1160" height="820" fill="#f8fafc" />
+  <text x="580" y="36" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Concave Insights — Database Schema &amp; Relationships</text>
+  <text x="580" y="58" text-anchor="middle" font-size="13" fill="#64748b">SQLite Relational Model | Core Tables + Audit Trail + Configurable SLA Policies</text>
+
+  <!-- USERS -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="90" width="270" height="240" rx="8" fill="#ffffff" stroke="#94a3b8" />
+    <rect x="40" y="90" width="270" height="34" rx="8" fill="#1e293b" />
+    <rect x="40" y="112" width="270" height="12" fill="#1e293b" />
+    <text x="55" y="113" font-size="14" font-weight="700" fill="#ffffff">users</text>
+    <text x="55" y="146" font-size="12" font-weight="700" fill="#b45309">PK  id : INTEGER</text>
+    <text x="55" y="168" font-size="12" fill="#1e293b">name : TEXT</text>
+    <text x="55" y="190" font-size="12" fill="#1e293b">email : TEXT (UNIQUE)</text>
+    <text x="55" y="212" font-size="12" fill="#1e293b">phone : TEXT</text>
+    <text x="55" y="234" font-size="12" fill="#1e293b">role : member | agent | head</text>
+    <text x="55" y="256" font-size="12" fill="#475569">upi_id : TEXT (nullable)</text>
+    <text x="55" y="278" font-size="12" fill="#475569">city : TEXT (nullable)</text>
+    <text x="55" y="300" font-size="12" fill="#475569">last_survey_completed_at : DT</text>
+    <text x="55" y="320" font-size="12" fill="#475569">created_at : DATETIME</text>
+  </g>
+
+  <!-- TICKETS -->
+  <g filter="url(#card-shadow)">
+    <rect x="415" y="85" width="320" height="425" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5" />
+    <rect x="415" y="85" width="320" height="34" rx="8" fill="#2563eb" />
+    <rect x="415" y="107" width="320" height="12" fill="#2563eb" />
+    <text x="430" y="108" font-size="14" font-weight="700" fill="#ffffff">tickets (Core Entity)</text>
+    <text x="430" y="140" font-size="12" font-weight="700" fill="#b45309">PK  id : INTEGER</text>
+    <text x="430" y="160" font-size="12" font-weight="600" fill="#1d4ed8">UK  ticket_code : TEXT (TKT-0042)</text>
+    <text x="430" y="180" font-size="12" font-weight="600" fill="#0f766e">FK  member_id -&gt; users.id</text>
+    <text x="430" y="200" font-size="12" font-weight="600" fill="#0f766e">FK  assigned_agent_id -&gt; users.id</text>
+    <text x="430" y="220" font-size="12" fill="#1e293b">category : Payment | Profile | Survey | Elig | Other</text>
+    <text x="430" y="240" font-size="12" fill="#1e293b">priority : High | Medium | Low</text>
+    <text x="430" y="260" font-size="12" fill="#1e293b">status : Open | In Progress | Resolved | Closed | Reopened | Escalated</text>
+    <text x="430" y="280" font-size="12" fill="#1e293b">subject : TEXT</text>
+    <text x="430" y="300" font-size="12" fill="#1e293b">description : TEXT</text>
+    <text x="430" y="320" font-size="12" fill="#475569">reopen_count : INTEGER (default 0)</text>
+    <text x="430" y="340" font-size="12" fill="#475569">is_waiting_for_member : BOOLEAN</text>
+    <text x="430" y="360" font-size="12" fill="#475569">sla_paused_at : DATETIME</text>
+    <text x="430" y="380" font-size="12" fill="#475569">total_paused_seconds : INTEGER</text>
+    <text x="430" y="400" font-size="12" font-weight="600" fill="#dc2626">due_at : DATETIME (TAT deadline)</text>
+    <text x="430" y="420" font-size="12" fill="#475569">resolved_at : DATETIME</text>
+    <text x="430" y="440" font-size="12" fill="#475569">closed_at : DATETIME</text>
+    <text x="430" y="460" font-size="12" fill="#475569">escalated_at : DATETIME</text>
+    <text x="430" y="480" font-size="12" fill="#475569">escalation_reason : TEXT</text>
+    <text x="430" y="500" font-size="12" fill="#475569">created_at / updated_at : DATETIME</text>
+  </g>
+
+  <!-- TICKET_MESSAGES -->
+  <g filter="url(#card-shadow)">
+    <rect x="835" y="90" width="285" height="175" rx="8" fill="#ffffff" stroke="#94a3b8" />
+    <rect x="835" y="90" width="285" height="34" rx="8" fill="#0d9488" />
+    <rect x="835" y="112" width="285" height="12" fill="#0d9488" />
+    <text x="850" y="113" font-size="14" font-weight="700" fill="#ffffff">ticket_messages</text>
+    <text x="850" y="145" font-size="12" font-weight="700" fill="#b45309">PK  id : INTEGER</text>
+    <text x="850" y="167" font-size="12" font-weight="600" fill="#0f766e">FK  ticket_id -&gt; tickets.id</text>
+    <text x="850" y="189" font-size="12" font-weight="600" fill="#0f766e">FK  sender_id -&gt; users.id</text>
+    <text x="850" y="211" font-size="12" fill="#1e293b">message : TEXT</text>
+    <text x="850" y="233" font-size="12" fill="#475569">is_internal_note : BOOLEAN</text>
+    <text x="850" y="255" font-size="12" fill="#475569">created_at : DATETIME</text>
+  </g>
+
+  <!-- TICKET_AUDIT_LOGS -->
+  <g filter="url(#card-shadow)">
+    <rect x="835" y="295" width="285" height="215" rx="8" fill="#ffffff" stroke="#94a3b8" />
+    <rect x="835" y="295" width="285" height="34" rx="8" fill="#7c3aed" />
+    <rect x="835" y="317" width="285" height="12" fill="#7c3aed" />
+    <text x="850" y="318" font-size="14" font-weight="700" fill="#ffffff">ticket_audit_logs</text>
+    <text x="850" y="350" font-size="12" font-weight="700" fill="#b45309">PK  id : INTEGER</text>
+    <text x="850" y="372" font-size="12" font-weight="600" fill="#0f766e">FK  ticket_id -&gt; tickets.id</text>
+    <text x="850" y="394" font-size="12" font-weight="600" fill="#0f766e">FK  actor_id -&gt; users.id (nullable)</text>
+    <text x="850" y="416" font-size="12" fill="#1e293b">action : TEXT</text>
+    <text x="850" y="438" font-size="12" fill="#475569">old_value : TEXT</text>
+    <text x="850" y="460" font-size="12" fill="#475569">new_value : TEXT</text>
+    <text x="850" y="482" font-size="12" font-weight="600" fill="#dc2626">reason : TEXT (required on reopen/prio/esc)</text>
+    <text x="850" y="502" font-size="12" fill="#475569">created_at : DATETIME</text>
+  </g>
+
+  <!-- TAT_POLICIES -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="375" width="270" height="150" rx="8" fill="#ffffff" stroke="#94a3b8" />
+    <rect x="40" y="375" width="270" height="34" rx="8" fill="#d97706" />
+    <rect x="40" y="397" width="270" height="12" fill="#d97706" />
+    <text x="55" y="398" font-size="14" font-weight="700" fill="#ffffff">tat_policies</text>
+    <text x="55" y="430" font-size="12" font-weight="700" fill="#b45309">PK  id : INTEGER</text>
+    <text x="55" y="452" font-size="12" fill="#1e293b">UK  priority : High | Medium | Low</text>
+    <text x="55" y="474" font-size="12" fill="#1e293b">tat_hours : INTEGER (4 | 24 | 48)</text>
+    <text x="55" y="496" font-size="12" font-weight="600" fill="#0f766e">FK  updated_by -&gt; users.id</text>
+    <text x="55" y="516" font-size="12" fill="#475569">updated_at : DATETIME</text>
+  </g>
+
+  <!-- SYSTEM_SETTINGS -->
+  <g filter="url(#card-shadow)">
+    <rect x="40" y="560" width="270" height="165" rx="8" fill="#ffffff" stroke="#94a3b8" />
+    <rect x="40" y="560" width="270" height="34" rx="8" fill="#475569" />
+    <rect x="40" y="582" width="270" height="12" fill="#475569" />
+    <text x="55" y="583" font-size="14" font-weight="700" fill="#ffffff">system_settings</text>
+    <text x="55" y="615" font-size="12" font-weight="700" fill="#b45309">PK  id : INTEGER</text>
+    <text x="55" y="637" font-size="12" fill="#1e293b">reopen_window_days : INTEGER (7)</text>
+    <text x="55" y="659" font-size="12" fill="#1e293b">max_reopen_count : INTEGER (2)</text>
+    <text x="55" y="681" font-size="12" fill="#1e293b">working_hours_mode : TEXT</text>
+    <text x="55" y="703" font-size="12" fill="#475569">auto_close_days : INTEGER (5)</text>
+  </g>
+
+  <!-- NOTIFICATIONS -->
+  <g filter="url(#card-shadow)">
+    <rect x="415" y="560" width="320" height="185" rx="8" fill="#ffffff" stroke="#94a3b8" />
+    <rect x="415" y="560" width="320" height="34" rx="8" fill="#dc2626" />
+    <rect x="415" y="582" width="320" height="12" fill="#dc2626" />
+    <text x="430" y="583" font-size="14" font-weight="700" fill="#ffffff">notifications (In-App Alerts)</text>
+    <text x="430" y="615" font-size="12" font-weight="700" fill="#b45309">PK  id : INTEGER</text>
+    <text x="430" y="637" font-size="12" font-weight="600" fill="#0f766e">FK  user_id -&gt; users.id</text>
+    <text x="430" y="659" font-size="12" font-weight="600" fill="#0f766e">FK  ticket_id -&gt; tickets.id</text>
+    <text x="430" y="681" font-size="12" fill="#1e293b">title : TEXT</text>
+    <text x="430" y="703" font-size="12" fill="#1e293b">message : TEXT</text>
+    <text x="430" y="725" font-size="12" fill="#475569">is_read : BOOLEAN | created_at : DATETIME</text>
+  </g>
+
+  <!-- INTERNAL_TICKETS (Bonus) -->
+  <g filter="url(#card-shadow)">
+    <rect x="835" y="560" width="285" height="185" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="5 3" />
+    <rect x="835" y="560" width="285" height="34" rx="8" fill="#64748b" />
+    <rect x="835" y="582" width="285" height="12" fill="#64748b" />
+    <text x="850" y="583" font-size="14" font-weight="700" fill="#ffffff">internal_tickets (Bonus)</text>
+    <text x="850" y="615" font-size="12" font-weight="700" fill="#b45309">PK  id : INTEGER</text>
+    <text x="850" y="637" font-size="12" font-weight="600" fill="#0f766e">FK  parent_ticket_id -&gt; tickets.id</text>
+    <text x="850" y="659" font-size="12" fill="#1e293b">UK  internal_code : INT-0012</text>
+    <text x="850" y="681" font-size="12" fill="#1e293b">target_team : Rewards | Tech | Ops</text>
+    <text x="850" y="703" font-size="12" fill="#1e293b">status : Open | Done</text>
+    <text x="850" y="725" font-size="12" fill="#475569">summary : TEXT | completed_at : DT</text>
+  </g>
+
+  <!-- Relationship Lines -->
+  <!-- users -> tickets -->
+  <path d="M 310 175 L 413 175" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#fk)" />
+  <text x="362" y="168" text-anchor="middle" font-size="11" fill="#475569">1 : N</text>
+
+  <!-- tickets -> ticket_messages -->
+  <path d="M 735 162 L 833 162" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#fk)" />
+  <text x="784" y="155" text-anchor="middle" font-size="11" fill="#475569">1 : N</text>
+
+  <!-- tickets -> ticket_audit_logs -->
+  <path d="M 735 370 L 833 370" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#fk)" />
+  <text x="784" y="363" text-anchor="middle" font-size="11" fill="#475569">1 : N</text>
+
+  <!-- tickets -> notifications -->
+  <path d="M 575 510 L 575 558" stroke="#dc2626" stroke-width="1.8" fill="none" marker-end="url(#fk)" />
+  <text x="595" y="540" font-size="11" fill="#dc2626">1 : N</text>
+
+  <!-- users -> notifications -->
+  <path d="M 310 290 C 370 290, 355 632, 413 632" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#fk)" />
+
+  <!-- users -> tat_policies -->
+  <path d="M 175 330 L 175 373" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#fk)" />
+
+  <!-- tickets -> internal_tickets -->
+  <path d="M 735 450 C 785 450, 785 632, 833 632" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#fk)" />
+</svg>

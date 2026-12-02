@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="760" fill="#f8fafc" />
+  <text x="560" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Concave Insights — Support Ticketing User Flow</text>
+  <text x="560" y="60" text-anchor="middle" font-size="13" fill="#64748b">Role-Based Screens: Panel Member (Mobile-First) | Support Agent | Support Head (Admin)</text>
+
+  <!-- Start Node -->
+  <rect x="430" y="80" width="260" height="46" rx="23" fill="#0f172a" filter="url(#shadow)" />
+  <text x="560" y="108" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Open App / Mock Role Login</text>
+
+  <!-- Role Connectors -->
+  <path d="M 460 126 L 195 168" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <path d="M 560 126 L 560 168" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+  <path d="M 660 126 L 925 168" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)" />
+
+  <!-- Column Headers -->
+  <!-- Member Lane -->
+  <rect x="30" y="172" width="330" height="560" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="30" y="172" width="330" height="44" rx="14" fill="#2563eb" />
+  <rect x="30" y="200" width="330" height="16" fill="#2563eb" />
+  <text x="195" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1. Panel Member (Mobile-First)</text>
+
+  <!-- Agent Lane -->
+  <rect x="395" y="172" width="330" height="560" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="395" y="172" width="330" height="44" rx="14" fill="#0d9488" />
+  <rect x="395" y="200" width="330" height="16" fill="#0d9488" />
+  <text x="560" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2. Support Agent</text>
+
+  <!-- Head Lane -->
+  <rect x="760" y="172" width="330" height="560" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="760" y="172" width="330" height="44" rx="14" fill="#dc2626" />
+  <rect x="760" y="200" width="330" height="16" fill="#dc2626" />
+  <text x="925" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3. Support Head (Admin)</text>
+
+  <!-- MEMBER FLOW -->
+  <rect x="55" y="236" width="280" height="62" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="195" y="259" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">My Tickets Screen</text>
+  <text x="195" y="278" text-anchor="middle" font-size="11.5" fill="#334155">View statuses, replies &amp; '+ Raise Ticket' CTA</text>
+
+  <path d="M 195 298 L 195 322" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="55" y="326" width="280" height="74" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="195" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Raise a Ticket Form</text>
+  <text x="195" y="366" text-anchor="middle" font-size="11.5" fill="#334155">Category (Payment, Profile, Survey, Elig., Other)</text>
+  <text x="195" y="384" text-anchor="middle" font-size="11.5" fill="#1d4ed8">Auto-generates TKT-XXXX + Priority + TAT Due</text>
+
+  <path d="M 195 400 L 195 426" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="55" y="430" width="280" height="68" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="195" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Ticket Thread Detail</text>
+  <text x="195" y="470" text-anchor="middle" font-size="11.5" fill="#334155">Read replies &amp; send follow-up</text>
+  <text x="195" y="486" text-anchor="middle" font-size="11" fill="#0f766e">(Reply resumes paused TAT clock)</text>
+
+  <path d="M 195 498 L 195 524" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="55" y="528" width="280" height="82" rx="8" fill="#f0fdf4" stroke="#86efac" />
+  <text x="195" y="550" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">When Status = Resolved</text>
+  <text x="195" y="570" text-anchor="middle" font-size="11.5" fill="#334155">Confirm Resolution -> Status: Closed</text>
+  <text x="195" y="590" text-anchor="middle" font-size="11.5" fill="#b45309">OR Reopen (within X days &amp; Y limit + Reason)</text>
+
+  <rect x="55" y="634" width="280" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3" />
+  <text x="195" y="656" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">Validation &amp; States</text>
+  <text x="195" y="675" text-anchor="middle" font-size="11" fill="#64748b">Empty states, loading skeletons, inline errors,</text>
+  <text x="195" y="691" text-anchor="middle" font-size="11" fill="#64748b">mandatory reason check on reopen</text>
+
+  <!-- AGENT FLOW -->
+  <rect x="420" y="236" width="280" height="74" rx="8" fill="#f0fdfa" stroke="#5eead4" />
+  <text x="560" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">Support Queue</text>
+  <text x="560" y="276" text-anchor="middle" font-size="11.5" fill="#334155">Filter: Status, Category, Priority, Overdue</text>
+  <text x="560" y="294" text-anchor="middle" font-size="11.5" fill="#334155">Search: TKT-XXXX or Member name/email</text>
+
+  <path d="M 560 310 L 560 336" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="420" y="340" width="280" height="62" rx="8" fill="#f0fdfa" stroke="#5eead4" />
+  <text x="560" y="363" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">Pick / Assign Ticket</text>
+  <text x="560" y="382" text-anchor="middle" font-size="11.5" fill="#334155">Assign to self/agent -> Status: In Progress</text>
+
+  <path d="M 560 402 L 560 426" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="420" y="430" width="280" height="92" rx="8" fill="#f0fdfa" stroke="#5eead4" />
+  <text x="560" y="452" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">Reply &amp; SLA Controls</text>
+  <text x="560" y="472" text-anchor="middle" font-size="11.5" fill="#334155">Reply in thread (+ optional Pause TAT toggle)</text>
+  <text x="560" y="490" text-anchor="middle" font-size="11.5" fill="#334155">Change Priority (Mandatory Reason required)</text>
+  <text x="560" y="508" text-anchor="middle" font-size="11.5" fill="#dc2626">Manual Escalate (Mandatory Reason required)</text>
+
+  <path d="M 560 522 L 560 546" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="420" y="550" width="280" height="58" rx="8" fill="#ecfdf5" stroke="#6ee7b7" />
+  <text x="560" y="573" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Mark Resolved</text>
+  <text x="560" y="592" text-anchor="middle" font-size="11.5" fill="#334155">Records resolved_at; awaits Member Confirm</text>
+
+  <rect x="420" y="634" width="280" height="72" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+  <text x="560" y="656" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Automatic TAT Breach Check</text>
+  <text x="560" y="675" text-anchor="middle" font-size="11" fill="#7f1d1d">If now &gt; due_at and active (not paused):</text>
+  <text x="560" y="691" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626">Status -> Escalated + Alert Support Head</text>
+
+  <!-- HEAD FLOW -->
+  <rect x="785" y="236" width="280" height="68" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+  <text x="925" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">In-App Escalation Alerts</text>
+  <text x="925" y="276" text-anchor="middle" font-size="11.5" fill="#334155">Live alert banner &amp; notification drawer</text>
+  <text x="925" y="292" text-anchor="middle" font-size="11.5" fill="#dc2626">Jump straight to breached/escalated ticket</text>
+
+  <path d="M 925 304 L 925 330" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="785" y="334" width="280" height="100" rx="8" fill="#fff7ed" stroke="#fdba74" />
+  <text x="925" y="356" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Support Head Dashboard</text>
+  <text x="925" y="376" text-anchor="middle" font-size="11.5" fill="#334155">KPIs: Open, Overdue, Escalated,</text>
+  <text x="925" y="394" text-anchor="middle" font-size="11.5" fill="#334155">Resolved Today, Avg Resolution Time</text>
+  <text x="925" y="414" text-anchor="middle" font-size="11.5" fill="#334155">Breakdown: Tickets by Category</text>
+
+  <path d="M 925 434 L 925 462" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="785" y="466" width="280" height="96" rx="8" fill="#fefce8" stroke="#fde047" />
+  <text x="925" y="488" text-anchor="middle" font-size="13" font-weight="700" fill="#854d0e">Admin TAT &amp; Reopen Settings</text>
+  <text x="925" y="508" text-anchor="middle" font-size="11.5" fill="#334155">TAT Hours: High (4h), Med (24h), Low (48h)</text>
+  <text x="925" y="526" text-anchor="middle" font-size="11.5" fill="#334155">Reopen Window (days) &amp; Max Reopens</text>
+  <text x="925" y="544" text-anchor="middle" font-size="11.5" fill="#334155">Working Hours Policy Display</text>
+
+  <path d="M 925 562 L 925 590" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <rect x="785" y="594" width="280" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="925" y="616" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Full Audit Trail Review</text>
+  <text x="925" y="635" text-anchor="middle" font-size="11.5" fill="#475569">Inspect every priority change, reopen,</text>
+  <text x="925" y="651" text-anchor="middle" font-size="11.5" fill="#475569">and escalation with saved reasons</text>
+
+  <!-- Cross-Lane Arrows -->
+  <path d="M 335 363 L 418 273" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arrow)" />
+  <path d="M 335 588 L 418 292" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arrow)" />
+  <path d="M 700 670 L 783 270" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arrow-red)" />
+</svg>
